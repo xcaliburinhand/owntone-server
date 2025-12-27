@@ -138,9 +138,22 @@ const seek = () => {
   }
 }
 
+const updatePositionState = () => {
+  const duration = track.value.length_ms / INTERVAL
+  // Live streams have no duration, and setPositionState() rejects that
+  if ('setPositionState' in (navigator.mediaSession ?? {}) && duration > 0) {
+    navigator.mediaSession.setPositionState({
+      duration,
+      playbackRate: 1,
+      position: Math.min(trackProgress.value, duration)
+    })
+  }
+}
+
 const tick = () => {
   if (!isDragged.value) {
     trackProgress.value += 1
+    updatePositionState()
   }
 }
 
