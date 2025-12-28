@@ -138,6 +138,14 @@ const playable = computed(() => ({
       value: formatters.toDateTime(props.item.time_added)
     },
     {
+      key: 'property.played',
+      value: [props.item.play_count, props.item.time_played].join(' - ')
+    },
+    {
+      key: 'property.skipped',
+      value: [props.item.skip_count, props.item.time_skipped].join(' - ')
+    },
+    {
       key: 'property.rating',
       value: t('dialog.track.rating', {
         rating: Math.floor(props.item.rating / 10)
