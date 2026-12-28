@@ -7,6 +7,9 @@ export const usePlayerStore = defineStore('PlayerStore', {
   actions: {
     async initialise() {
       this.$state = await player.state()
+      // Kept apart from item_progress_ms, which Now Playing advances itself
+      this.serverProgressMs = this.item_progress_ms
+      this.refreshedAt = Date.now()
       const trackId = useQueueStore().current.track_id
       if (trackId) {
         const data = await library.track(trackId)
@@ -28,7 +31,9 @@ export const usePlayerStore = defineStore('PlayerStore', {
     item_length_ms: 0,
     item_progress_ms: 0,
     lyricsContent: '',
+    refreshedAt: 0,
     repeat: 'off',
+    serverProgressMs: 0,
     showLyrics: false,
     shuffle: false,
     state: 'stop',

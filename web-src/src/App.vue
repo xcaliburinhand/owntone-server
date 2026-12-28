@@ -31,6 +31,7 @@ import ReconnectingWebSocket from 'reconnectingwebsocket'
 import { useConfigurationStore } from '@/stores/configuration'
 import { useI18n } from 'vue-i18n'
 import { useLibraryStore } from '@/stores/library'
+import useMediaSession from '@/lib/useMediaSession'
 import { useNotificationsStore } from '@/stores/notifications'
 import { useOutputsStore } from './stores/outputs'
 import { usePlayerStore } from '@/stores/player'
@@ -51,6 +52,8 @@ const servicesStore = useServicesStore()
 const settingsStore = useSettingsStore()
 const uiStore = useUIStore()
 const { t } = useI18n()
+
+useMediaSession()
 
 let socket = null
 const handlers = {

@@ -63,7 +63,6 @@
 </template>
 
 <script setup>
-import { computed, watch } from 'vue'
 import ControlLink from '@/components/ControlLink.vue'
 import ControlMainVolume from '@/components/ControlMainVolume.vue'
 import ControlOutputVolume from '@/components/ControlOutputVolume.vue'
@@ -77,6 +76,7 @@ import ControlPlayerPrevious from '@/components/ControlPlayerPrevious.vue'
 import ControlPlayerRepeat from '@/components/ControlPlayerRepeat.vue'
 import ControlPlayerShuffle from '@/components/ControlPlayerShuffle.vue'
 import ControlStreamVolume from '@/components/ControlStreamVolume.vue'
+import { computed } from 'vue'
 import { useOutputsStore } from '@/stores/outputs'
 import { useQueueStore } from '@/stores/queue'
 import { useRoute } from 'vue-router'
@@ -93,30 +93,6 @@ const metadata = computed(() => {
   const { current } = queueStore
   return [current.artist, current.album].filter(Boolean).join(' - ')
 })
-
-// Publish the current track to the Media Session
-watch(
-  () => queueStore.current,
-  (track) => {
-    if ('mediaSession' in navigator) {
-      const artwork = []
-      if (track.artwork_url) {
-        artwork.push({
-          sizes: '512x512',
-          src: track.artwork_url,
-          type: 'image/jpeg'
-        })
-      }
-      navigator.mediaSession.metadata = new window.MediaMetadata({
-        album: track.album,
-        artist: track.artist,
-        artwork,
-        title: track.title
-      })
-    }
-  },
-  { immediate: true }
-)
 </script>
 
 <style scoped>

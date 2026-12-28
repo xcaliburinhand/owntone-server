@@ -5,7 +5,7 @@
 </template>
 
 <script setup>
-import { computed, onMounted, watch } from 'vue'
+import { computed } from 'vue'
 import player from '@/api/player'
 import { usePlayerStore } from '@/stores/player'
 import { useQueueStore } from '@/stores/queue'
@@ -31,26 +31,4 @@ const toggle = () => {
     player.play()
   }
 }
-
-// Keep the Media Session playback state in sync with the player
-watch(
-  () => playerStore.isPlaying,
-  (isPlaying) => {
-    if ('mediaSession' in navigator) {
-      if (isPlaying) {
-        navigator.mediaSession.playbackState = 'playing'
-      } else {
-        navigator.mediaSession.playbackState = 'paused'
-      }
-    }
-  },
-  { immediate: true }
-)
-
-onMounted(() => {
-  if ('mediaSession' in navigator) {
-    navigator.mediaSession.setActionHandler('play', toggle)
-    navigator.mediaSession.setActionHandler('pause', toggle)
-  }
-})
 </script>
