@@ -16,6 +16,7 @@ import { computed, ref, watch } from 'vue'
 import ListProperties from '@/components/ListProperties.vue'
 import ModalDialog from '@/components/ModalDialog.vue'
 import formatters from '@/lib/Formatters'
+import library from '@/api/library'
 import player from '@/api/player'
 import queue from '@/api/queue'
 import services from '@/api/services'
@@ -33,6 +34,7 @@ const router = useRouter()
 const { t } = useI18n()
 
 const spotifyTrack = ref({})
+const libraryTrack = ref({})
 
 const openAlbum = () => {
   emit('close')
@@ -98,6 +100,29 @@ const actions = computed(() => [
   { handler: play, icon: 'play', key: 'actions.play' }
 ])
 
+const statistics = computed(() => {
+  const details = libraryTrack.value
+  if (!details.id || details.id !== props.item.track_id) {
+    return []
+  }
+  return [
+    {
+      key: 'property.played',
+      value: formatters.toPlayStatistics(
+        details.play_count,
+        details.time_played
+      )
+    },
+    {
+      key: 'property.skipped',
+      value: formatters.toPlayStatistics(
+        details.skip_count,
+        details.time_skipped
+      )
+    }
+  ]
+})
+
 const playable = computed(() => ({
   name: props.item.title,
   properties: [
@@ -135,10 +160,21 @@ const playable = computed(() => ({
           format: props.item.type,
           samplerate: props.item.samplerate
         })
-    }
+    },
+    ...statistics.value
   ],
   uri: props.item.uri
 }))
+
+// Fetched on each opening, so the counts are current
+watch(
+  () => props.show,
+  async () => {
+    if (props.show && props.item.track_id) {
+      libraryTrack.value = await library.track(props.item.track_id)
+    }
+  }
+)
 
 watch(
   () => props.item,

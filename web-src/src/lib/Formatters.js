@@ -72,6 +72,12 @@ export default {
   toDurationSince(date = 0) {
     return formatParts(toParts(Date.now() - new Date(date).getTime()))
   },
+  toPlayStatistics(count = 0, date = null) {
+    if (date) {
+      return `${count} - ${this.toDateTime(date)}`
+    }
+    return String(count)
+  },
   toRelativeDuration(date = 0) {
     const [{ value, unit }] = toParts(Date.now() - new Date(date).getTime())
     return getRTF().format(-value, unit)
