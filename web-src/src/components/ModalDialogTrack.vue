@@ -139,11 +139,17 @@ const playable = computed(() => ({
     },
     {
       key: 'property.played',
-      value: [props.item.play_count, props.item.time_played].join(' - ')
+      value: formatters.toPlayStatistics(
+        props.item.play_count,
+        props.item.time_played
+      )
     },
     {
       key: 'property.skipped',
-      value: [props.item.skip_count, props.item.time_skipped].join(' - ')
+      value: formatters.toPlayStatistics(
+        props.item.skip_count,
+        props.item.time_skipped
+      )
     },
     {
       key: 'property.rating',
