@@ -9,7 +9,6 @@
 </template>
 
 <script setup>
-import { onMounted } from 'vue'
 import player from '@/api/player'
 import { useQueueStore } from '@/stores/queue'
 
@@ -18,10 +17,4 @@ const queueStore = useQueueStore()
 const next = () => {
   player.next()
 }
-
-onMounted(() => {
-  if ('mediaSession' in navigator) {
-    navigator.mediaSession.setActionHandler('nexttrack', next)
-  }
-})
 </script>
